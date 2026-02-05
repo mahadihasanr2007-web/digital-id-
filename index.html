@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahadi Smart ID</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#020617;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+/* animated grid background */
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px);
+background-size:40px 40px;
+animation:move 8s linear infinite;
+}
+
+@keyframes move{
+from{transform:translateY(0)}
+to{transform:translateY(40px)}
+}
+
+.card{
+width:360px;
+padding:25px;
+border-radius:22px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(16px);
+box-shadow:0 0 60px rgba(0,255,255,0.15);
+text-align:center;
+z-index:1;
+}
+
+.photo{
+width:100px;
+height:100px;
+border-radius:50%;
+border:3px solid #00ffff;
+object-fit:cover;
+}
+
+.btn{
+display:block;
+margin:10px 0;
+padding:12px;
+border-radius:12px;
+background:#00ffff;
+color:black;
+font-weight:bold;
+text-decoration:none;
+border:none;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+input{
+width:100%;
+margin:5px 0;
+padding:7px;
+border-radius:6px;
+border:none;
+}
+
+#admin{display:none}
+.small{font-size:12px;opacity:0.7}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img id="photo" class="photo"
+src="https://i.imgur.com/HeIi0wU.png">
+
+<h2 id="name">MD. Mahadi Hasan</h2>
+<p>Student</p>
+<p id="phone">01705092157</p>
+<p id="email">mahadihasanr31@gmail.com</p>
+
+<a class="btn" href="https://facebook.com">Facebook</a>
+<a class="btn" href="https://instagram.com/rocktim_7">Instagram</a>
+<a class="btn" href="https://wa.me/8801705092157">WhatsApp</a>
+
+<button class="btn" onclick="saveContact()">Save Contact</button>
+<button class="btn" onclick="toggleAdmin()">Edit Profile</button>
+
+<div id="admin">
+<input id="n" placeholder="Name">
+<input id="p" placeholder="Phone">
+<input id="e" placeholder="Email">
+<input id="img" placeholder="Photo URL">
+<button class="btn" onclick="save()">Save</button>
+</div>
+
+<br>
+<img id="qr" width="120">
+<div class="small">SCAN DIGITAL ID</div>
+
+</div>
+
+<script>
+const data=JSON.parse(localStorage.getItem("id"));
+if(data){
+name.innerText=data.name;
+phone.innerText=data.phone;
+email.innerText=data.email;
+photo.src=data.photo;
+}
+
+function toggleAdmin(){
+admin.style.display=admin.style.display==="block"?"none":"block";
+}
+
+function save(){
+const d={
+name:n.value,
+phone:p.value,
+email:e.value,
+photo:img.value
+};
+localStorage.setItem("id",JSON.stringify(d));
+location.reload();
+}
+
+function saveContact(){
+const vcard=`BEGIN:VCARD
+VERSION:3.0
+FN:MD. Mahadi Hasan
+TEL:01705092157
+EMAIL:mahadihasanr31@gmail.com
+END:VCARD`;
+
+const blob=new Blob([vcard],{type:"text/vcard"});
+const link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="Mahadi.vcf";
+link.click();
+}
+
+/* auto QR */
+qr.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(window.location.href);
+</script>
+
+</body>
+</html>
